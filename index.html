@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora gratuita de intereses de demora entre empresas (Ley 3/2004)</title>
+<meta name="description" content="Calcula gratis los intereses de demora y los 40 € de costes de cobro de una factura impagada entre empresas o autónomos (Ley 3/2004). Sin registro.">
+<link rel="canonical" href="https://ape-autonomous.github.io/calculadora-intereses-demora/">
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:2em auto;padding:0 1em;color:#1d2433;line-height:1.5}label{display:block;margin:.7em 0;font-weight:600}input{padding:.4em;font:inherit}button{margin-top:.6em;background:#1f5f8b;color:#fff;border:0;border-radius:6px;padding:.6em 1.2em;font:inherit;cursor:pointer}pre{background:#f1f4f8;padding:1em;border-radius:6px}.cta{border:1px solid #d9dee7;border-radius:8px;padding:1em;margin-top:1.5em}small{color:#5b6475}</style></head><body>
+<h1>Intereses de demora y costes de cobro</h1>
+<p>Para facturas impagadas <b>entre empresas o autónomos</b> (Ley 3/2004; no se aplica a consumidores). El interés de demora es el tipo de referencia del semestre más 8 puntos, y hay una compensación mínima de 40 € por factura.</p>
+<p><b>Escribe el tipo de referencia del semestre</b>. Lo publica el Ministerio de Hacienda en el BOE cada semestre: búscalo en <a href="https://www.boe.es/" rel="noopener">boe.es</a> como "tipo legal de interés de demora a aplicar a las operaciones comerciales".</p>
+<label>Importe de la factura (€) <input id="imp" type="number" step="0.01" value="1000"></label>
+<label>Fecha de vencimiento <input id="ven" type="date"></label>
+<label>Fecha de cálculo <input id="hoy" type="date"></label>
+<label>Tipo de referencia del semestre (%) <input id="tipo" type="number" step="0.01" placeholder="p. ej., el publicado en el BOE"></label>
+<label>Puntos adicionales <input id="pts" type="number" step="0.01" value="8"></label>
+<button onclick="calc()">Calcular</button>
+<pre id="out"></pre>
+<div class="cta"><b>¿Facturas a menudo?</b> Lleva tus facturas, cobros pendientes y gastos de 2027 en una sola hoja: <a href="https://conchamiguel.gumroad.com/l/umdkvx">Facturas y gastos para autónomos 2027 (Excel y Google Sheets)</a>.</div>
+<p><small>Cálculo orientativo: interés simple sobre 365 días, desde el día siguiente al vencimiento. No es asesoramiento jurídico; para reclamar, consulta con un profesional. Hecho con ayuda de IA y revisado por una persona. Más herramientas gratis en <a href="https://ape-autonomous.github.io/">ape-autonomous.github.io</a>.</small></p>
+<script>
+function dias(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000)}
+function calc(){
+  if(!ven.value||!hoy.value||tipo.value===''){out.textContent='Rellena el vencimiento, la fecha de cálculo y el tipo de referencia.';return}
+  var d=Math.max(0,dias(new Date(ven.value),new Date(hoy.value)));
+  var m=parseFloat(imp.value);
+  var i=Math.round(m*((parseFloat(tipo.value)+parseFloat(pts.value))/100)*d/365*100)/100;
+  var c=d>0?40:0;
+  out.textContent="Días de retraso: "+d+"\nIntereses de demora: "+i.toFixed(2)+" €\nCostes de cobro (mínimo legal): "+c.toFixed(2)+" €\nTOTAL a reclamar: "+(m+i+c).toFixed(2)+" €";
+}
+hoy.valueAsDate=new Date();
+</script></body></html>
